@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propose Day – Anushree ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Poppins',sans-serif;
+  min-height:100vh;
+  background:radial-gradient(circle at top,#2b1055,#12052f,#000);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* Floating glow hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:18px;
+  animation:float 8s linear infinite;
+  opacity:0.5;
+  filter:blur(0.3px);
+}
+@keyframes float{
+  to{transform:translateY(-120vh);opacity:0}
+}
+
+/* Main card */
+.card{
+  background:rgba(255,255,255,0.97);
+  max-width:900px;
+  width:100%;
+  border-radius:26px;
+  box-shadow:0 35px 70px rgba(0,0,0,0.6);
+  overflow:hidden;
+  text-align:center;
+  z-index:2;
+}
+
+/* Header */
+.hero{
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  padding:45px 20px;
+}
+.hero h1{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(44px,6vw,76px);
+  cursor:pointer;
+}
+.hero p{opacity:0.9}
+
+/* Content */
+.content{
+  padding:35px 25px;
+}
+.content h2{
+  color:#c44569;
+  margin-bottom:15px;
+}
+.content p{
+  line-height:1.9;
+  max-width:720px;
+  margin:0 auto 30px;
+  color:#333;
+}
+
+/* Buttons */
+.buttons{
+  position:relative;
+  height:150px;
+}
+button{
+  padding:14px 32px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  position:absolute;
+}
+.yes{
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  color:#fff;
+  left:50%;
+  transform:translateX(-50%);
+  box-shadow:0 12px 30px rgba(255,120,160,0.6);
+}
+.no{
+  background:#f1f1f1;
+  color:#555;
+  top:80px;
+  left:20%;
+}
+
+/* Romantic page */
+#lovePage{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at top,#3a1c71,#2a0845,#000);
+  z-index:999;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  color:#fff;
+  padding:25px;
+}
+#lovePage h1{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(52px,8vw,96px);
+}
+#lovePage p{
+  max-width:620px;
+  font-size:clamp(16px,3vw,22px);
+  line-height:1.9;
+  margin-top:20px;
+  opacity:0.96;
+}
+
+/* Secret message */
+#secret{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.92);
+  z-index:1000;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+#secretBox{
+  background:linear-gradient(135deg,#ff758c,#c44569);
+  padding:36px;
+  border-radius:24px;
+  max-width:420px;
+  text-align:center;
+  animation:fadeIn 0.9s ease;
+  color:#fff;
+}
+#secretBox h2{
+  font-family:'Great Vibes',cursive;
+  font-size:42px;
+}
+#secretBox p{
+  margin-top:18px;
+  line-height:1.9;
+}
+#closeSecret{
+  margin-top:25px;
+  padding:10px 22px;
+  border:none;
+  border-radius:20px;
+  background:#fff;
+  color:#600;
+  cursor:pointer;
+}
+
+.footer{
+  font-size:14px;
+  color:#aaa;
+  padding:15px;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(0.85)}
+  to{opacity:1;transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div class="card">
+  <div class="hero">
+    <h1 id="name">Anushree</h1>
+    <p>Happy Propose Day ❤️</p>
+  </div>
+
+  <div class="content">
+    <h2>Will You Be Mine?</h2>
+    <p>
+      Somewhere between quiet nights and soft thoughts,
+      you became my comfort and my favorite feeling.
+      So tonight, I just want to ask —
+      will you choose me, the way I choose you?
+    </p>
+
+    <div class="buttons">
+      <button class="yes" onclick="yesClick()">Yes, Always ❤️</button>
+      <button class="no" id="noBtn">No 🙈</button>
+    </div>
+  </div>
+
+  <div class="footer">Made with ❤️ by Paras</div>
+</div>
+
+<!-- Romantic page -->
+<div id="lovePage">
+  <h1>Anushree 💖</h1>
+  <p>
+    This is not about a single answer,<br>
+    it’s about choosing each other every night.<br><br>
+    You are my calm,
+    my safest thought,
+    and the feeling I want forever.
+  </p>
+</div>
+
+<!-- Secret -->
+<div id="secret">
+  <div id="secretBox">
+    <h2>After Midnight 🌙</h2>
+    <p>
+      Even at midnight,<br>
+      it’s always you.<br><br>
+      — Paras
+    </p>
+    <button id="closeSecret">Close ✨</button>
+  </div>
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_3a3d9e6b3a.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Floating hearts */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💗";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},700);
+
+/* No button escape */
+const noBtn=document.getElementById("noBtn");
+function moveNo(){
+  noBtn.style.left=Math.random()*(window.innerWidth-140)+"px";
+  noBtn.style.top=Math.random()*(window.innerHeight-140)+"px";
+}
+noBtn.addEventListener("mouseover",moveNo);
+noBtn.addEventListener("click",moveNo);
+
+/* Yes click */
+function yesClick(){
+  document.getElementById("music").play();
+  document.getElementById("lovePage").style.display="flex";
+}
+
+/* Secret – double click name */
+const secret=document.getElementById("secret");
+const name=document.getElementById("name");
+
+name.addEventListener("dblclick",()=>{
+  secret.style.display="flex";
+});
+document.getElementById("closeSecret").onclick=()=>{
+  secret.style.display="none";
+};
+</script>
+
+</body>
+</html>
